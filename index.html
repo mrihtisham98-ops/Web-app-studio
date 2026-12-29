@@ -7920,13 +7920,40 @@ async function wasLoadPricingCatalog() {
 async function wasStartPlanCheckout(planId, button) {
     const authToken = window.WAS_AUTH_TOKEN || '';
     if (!authToken || !window.WAS_AUTH_USER) { alert('Please login before purchasing a plan.'); return; }
-    const old=button.textContent; button.disabled=true; button.textContent='Connecting to Safepay…';
+    if (!['premium','pro'].includes(String(planId).toLowerCase())) { alert('Invalid paid plan selected.'); return; }
+    const old = button.textContent;
+    // Open synchronously from the tap so mobile browsers do not block Safepay.
+    let checkoutWindow = null;
+    try { checkoutWindow = window.open('about:blank', '_blank'); } catch (_) {}
+    button.disabled = true;
+    button.textContent = 'Connecting to Safepay…';
     try {
-        const response=await fetch(BACKEND_URL.replace(/\/$/, '')+'/api/payments/create',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+authToken},body:JSON.stringify({planId})});
-        const data=await response.json().catch(()=>({}));
-        if(!response.ok||!data.success||!data.checkoutUrl) throw new Error(data.message||'Could not start payment.');
-        window.location.href=data.checkoutUrl;
-    } catch(e) { alert(e.message||'Payment could not be started.'); button.disabled=false; button.textContent=old; }
+        const response = await fetch(BACKEND_URL.replace(/\/$/, '') + '/api/payments/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
+            body: JSON.stringify({ planId: String(planId).toLowerCase() }),
+            cache: 'no-store'
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.success || !data.checkoutUrl) {
+            throw new Error(data.message || data.error || 'Safepay checkout could not be created.');
+        }
+        if (checkoutWindow && !checkoutWindow.closed) {
+            checkoutWindow.location.href = data.checkoutUrl;
+        } else {
+            // Popup blocked: continue in the current tab rather than silently failing.
+            window.location.assign(data.checkoutUrl);
+            return;
+        }
+        button.textContent = 'Safepay opened · Order ' + String(data.orderId || '').slice(-6);
+        const note = document.getElementById('wasPricingRateNote');
+        if (note) note.textContent = 'Safepay checkout opened in a new tab. Payment confirmation is verified securely; return here after payment and refresh your profile.';
+    } catch (e) {
+        if (checkoutWindow && !checkoutWindow.closed) checkoutWindow.close();
+        alert(e.message || 'Payment could not be started.');
+        button.disabled = false;
+        button.textContent = old;
+    }
 }
 window.wasOpenPlanAdmin = function(){
     const panel=document.getElementById('wasPlanAdminModal'); if(panel){panel.classList.remove('hidden');panel.classList.add('flex');}
@@ -9198,28 +9225,20 @@ window.addEventListener('DOMContentLoaded', function () {
 })();
 
 
-/* Local Pricing and Remove Ads: no external Vercel page, iframe, or URL dependency. */
+
+/* Refresh account usage when the user returns from Safepay checkout. */
 (function(){
-  window.wasOpenPricing = function(){
-    if (typeof window.wasOpenPricingLocal === 'function') return window.wasOpenPricingLocal();
-    const modal=document.getElementById('wasPricingModal');
-    if(!modal)return;
-    modal.classList.remove('hidden'); modal.classList.add('flex');
-    if(typeof window.wasLoadPricingCatalog==='function') window.wasLoadPricingCatalog();
-  };
-  window.wasOpenUpgradePlaceholder = window.wasOpenPricing;
-  window.wasClosePricing = function(){
-    const modal=document.getElementById('wasPricingModal');
-    if(modal){modal.classList.add('hidden');modal.classList.remove('flex');}
-  };
-  window.wasOpenRemoveAds = function(){
-    if(typeof window.wasOpenRemoveAdsLocal==='function') return window.wasOpenRemoveAdsLocal();
-    const modal=document.getElementById('wasRemoveAdsModal'); if(modal) modal.hidden=false;
-  };
-  window.wasCloseRemoveAds = function(){
-    if(typeof window.wasCloseRemoveAdsLocal==='function') return window.wasCloseRemoveAdsLocal();
-    const modal=document.getElementById('wasRemoveAdsModal'); if(modal) modal.hidden=true;
-  };
+ let lastFocus=Date.now();
+ window.addEventListener('focus',function(){
+  if(Date.now()-lastFocus<1200)return;
+  lastFocus=Date.now();
+  const profileButton=document.getElementById('was-profile-open');
+  const profileDialog=document.getElementById('was-profile-dialog');
+  if(profileButton && profileDialog && profileDialog.open){
+   profileDialog.close();
+   profileButton.click();
+  }
+ });
 })();
 
 </script>

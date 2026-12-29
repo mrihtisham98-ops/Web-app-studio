@@ -2927,6 +2927,14 @@ body { --was-global-banner-height:54px !important; height:calc(100vh - var(--was
 .was-ra-status,.was-ra-foot{text-align:center;margin-top:8px}.was-ra-foot{color:#92929f;font-size:11px}
 
 /* Pricing and Remove Ads use native editor modals. */
+
+/* Original Vercel Premium / Remove Ads design, embedded and scoped */
+.was-premium-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.88);overflow:auto;color:#101828;font-family:Arial,Helvetica,sans-serif}
+.was-premium-overlay.hidden{display:none!important}.was-premium-app{min-height:100%;background:#fff}.was-premium-screen{display:none;min-height:100vh;min-height:100dvh}.was-premium-screen.active{display:block;animation:wasPremiumFade .25s ease}@keyframes wasPremiumFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.was-premium-inner{max-width:560px;margin:0 auto;padding:20px 18px 36px}.was-premium-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.was-premium-close{width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;background:#fff;color:#101828;box-shadow:0 4px 16px #0002;font-size:26px;line-height:1}.was-premium-badge{background:#fff3cd;color:#8a6100;border:1px solid #ffe08a;padding:7px 13px;border-radius:50px;font-size:12px;font-weight:bold;letter-spacing:2px}.was-premium-hero{margin-bottom:22px}.was-premium-hero h1{font-size:36px!important;line-height:1.15;margin:0 0 10px;color:#101828;font-weight:800}.was-premium-hero h1 span{color:#1565c0}.was-premium-sub{color:#667085;line-height:1.6;font-size:14px}.was-crown-icon{width:76px;height:76px;border-radius:24px;background:linear-gradient(145deg,#ffc107,#ff9100);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 34px #ff910059;margin-bottom:18px;color:#fff;font-size:45px}.was-premium-compare-wrap{width:100%;overflow-x:auto;border-radius:20px;margin-bottom:20px;box-shadow:0 10px 30px #1018280f}.was-premium-compare{width:100%;min-width:390px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e4e7ec;border-radius:20px;font-size:13px;overflow:hidden}.was-premium-compare th,.was-premium-compare td{padding:13px 8px;text-align:center;border-bottom:1px solid #eaecf0;white-space:nowrap}.was-premium-compare th:first-child,.was-premium-compare td:first-child{text-align:left}.was-premium-compare tr:last-child td{border-bottom:none}.was-premium-compare th{background:#1565c0;color:#fff}.was-premium-compare th:last-child{color:#ffe082}.was-premium-plans{display:grid;gap:14px;margin-bottom:18px}.was-premium-plan{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;color:#101828;border:2px solid #e4e7ec;border-radius:22px;padding:18px 16px;cursor:pointer;box-shadow:0 8px 24px #1018280d;min-width:0}.was-premium-plan.selected{border-color:#1565c0;background:#eff6ff}.was-premium-radio{width:24px;height:24px;border:2px solid #98a2b3;border-radius:50%;flex-shrink:0;position:relative}.was-premium-plan.selected .was-premium-radio{border-color:#1565c0}.was-premium-plan.selected .was-premium-radio:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#1565c0}.was-premium-plan-info{flex:1;min-width:0}.was-premium-plan-info b{display:block;font-size:19px;margin-bottom:5px}.was-premium-plan-info small{display:block;font-size:12px;line-height:1.45;opacity:.68}.was-premium-price{text-align:right;flex-shrink:0}.was-premium-price b{font-size:23px;color:#1565c0}.was-premium-price small{display:block;opacity:.6;margin-top:3px;font-size:11px}.was-premium-tag{position:absolute;top:-11px;right:16px;background:#ffc107;color:#5c4300;font-size:10px;font-style:normal;font-weight:bold;letter-spacing:1px;padding:5px 10px;border-radius:50px}.was-premium-builds{display:inline-block;margin-top:8px;background:#e3f2fd;color:#1565c0;font-weight:bold;font-size:12px;padding:5px 10px;border-radius:50px}#screen-pricing .was-premium-tag{background:#ffc107;color:#5c4300}.was-premium-cta{width:100%;border:none;padding:18px;border-radius:18px;font-size:18px;font-weight:bold;cursor:pointer;color:#fff;background:linear-gradient(90deg,#1565c0,#00acc1);box-shadow:0 12px 30px #1565c04d}.was-premium-cta:disabled{opacity:.55;cursor:not-allowed}.was-premium-cta:active,.was-premium-secondary:active{transform:scale(.985)}.was-premium-secondary{width:100%;padding:16px;border-radius:18px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px;background:#fff;border:1px solid #d0d5dd;color:#101828}.was-premium-note{text-align:center;font-size:12px;line-height:1.6;color:#98a2b3;margin-top:13px}.was-premium-links{text-align:center;margin-top:16px}.was-premium-links a{font-size:13px;margin:0 8px;text-decoration:none;color:#667085}.was-premium-loading{text-align:center;color:#667085;padding:22px;background:#fff;border:1px solid #e4e7ec;border-radius:18px}
+#screen-remove{background:radial-gradient(circle at top,#3b0f4f 0,#0d0716 58%);color:#fff}#screen-remove .was-premium-close{background:#ffffff1a;color:#fff;box-shadow:none}#screen-remove .was-premium-badge{background:#ff408126;color:#ff80ab;border:1px solid #ff408174}#screen-remove .was-premium-hero{text-align:center;margin-bottom:24px}#screen-remove .was-premium-hero h1{color:#fff}#screen-remove .was-premium-hero h1 span{color:#ff80ab}#screen-remove .was-premium-sub{color:#bdb3cc}.was-noad-icon{width:104px;height:104px;margin:0 auto 18px;border-radius:32px;background:linear-gradient(145deg,#ff4081,#7c4dff);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px #ff408166;position:relative;color:white;font-size:55px;font-weight:bold}.was-noad-icon:after{content:"";position:absolute;width:118px;height:6px;background:#fff;border-radius:10px;transform:rotate(-38deg);box-shadow:0 0 0 4px #ff408159}.was-premium-features{background:#ffffff0f;border:1px solid #ffffff1a;border-radius:22px;padding:6px 18px;margin-bottom:20px}.was-premium-feature{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid #ffffff14}.was-premium-feature:last-child{border-bottom:none}.was-premium-feature>i{width:30px;height:30px;border-radius:50%;background:#00c853;color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-style:normal;font-weight:bold}.was-premium-feature b{color:#fff}.was-premium-feature small{color:#bdb3cc;display:block;margin-top:3px;line-height:1.4;font-size:12px}#screen-remove .was-premium-plan{background:#ffffff0f;color:#fff;border-color:#ffffff1f;box-shadow:none}#screen-remove .was-premium-plan.selected{border-color:#ff4081;background:#ff408121}#screen-remove .was-premium-plan.selected .was-premium-radio{border-color:#ff4081}#screen-remove .was-premium-plan.selected .was-premium-radio:after{background:#ff4081}#screen-remove .was-premium-price b{color:#ff80ab}#screen-remove .was-premium-tag{background:#ff4081;color:#fff}#screen-remove .was-premium-cta{background:linear-gradient(90deg,#ff4081,#7c4dff);box-shadow:0 12px 30px #ff408159}#screen-remove .was-premium-secondary{border:1px solid #ffffff33;color:#fff;background:transparent}#screen-remove .was-premium-note,#screen-remove .was-premium-links a{color:#9d92ad}
+@media(min-width:700px){.was-premium-inner{padding-top:34px}.was-premium-hero h1{font-size:42px!important}}
+
 </style>
 
 
@@ -3388,19 +3396,50 @@ body { --was-global-banner-height:54px !important; height:calc(100vh - var(--was
 </div>
 </div>
 
-<!-- WAS V136 Pricing & Plans -->
-<div id="wasPricingModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[70] hidden items-center justify-center p-0" onclick="if(event.target===this)wasClosePricing()">
- <div class="w-full h-full overflow-y-auto bg-[#17171b] shadow-2xl">
-  <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 border-b border-zinc-800 bg-[#1d1d22]">
-   <div><div class="text-[10px] tracking-[.18em] text-amber-300 font-bold">WEB APP STUDIO</div><h3 class="text-lg font-bold text-white">Choose your plan</h3><p class="text-xs text-zinc-400">Monthly build limits</p></div>
-   <button type="button" onclick="wasClosePricing()" class="w-9 h-9 rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800"><i class="fa-solid fa-xmark"></i></button>
-  </div>
-  <div id="wasPricingCards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 sm:p-5" aria-live="polite">
-   <div class="sm:col-span-3 text-center text-sm text-zinc-400 py-8">Loading plan prices…</div>
-  </div>
-  <p id="wasPricingRateNote" class="px-5 pb-2 text-[11px] text-zinc-500">PKR amount is an approximate conversion. Final exchange rate and plan values are controlled by the server plan catalog.</p>
-  <p class="px-5 pb-3 text-[11px] text-zinc-500">Paid plans are processed through secure Safepay checkout. Premium and Pro access lasts 30 days.</p>
-  <div class="px-5 pb-4 flex justify-end"><button type="button" onclick="wasOpenPlanAdmin()" class="text-[11px] text-zinc-500 hover:text-amber-300 underline">Admin: Manage plans</button></div>
+<!-- Original Vercel Premium design embedded directly in the editor -->
+<div id="wasPricingModal" class="was-premium-overlay hidden" role="dialog" aria-modal="true" aria-label="Pricing and Remove Ads" onclick="if(event.target===this)wasClosePricing()">
+ <div class="was-premium-app">
+  <section id="screen-remove" class="was-premium-screen">
+   <div class="was-premium-inner">
+    <div class="was-premium-topbar"><span class="was-premium-badge">REMOVE ADS</span><button class="was-premium-close" type="button" onclick="wasClosePricing()" aria-label="Close">×</button></div>
+    <div class="was-premium-hero was-remove-hero">
+     <div class="was-noad-icon"><span>◖</span></div>
+     <h1>Remove Ads<br><span>No More Interruptions</span></h1>
+     <p class="was-premium-sub">Banner, interstitial and app-open ads will be removed for your selected time.</p>
+    </div>
+    <div class="was-premium-features">
+     <div class="was-premium-feature"><i>✓</i><div><b>All Ads Removed</b><small>Every ad format will be hidden.</small></div></div>
+     <div class="was-premium-feature"><i>✓</i><div><b>Faster and Cleaner</b><small>No waiting, no accidental ad clicks.</small></div></div>
+     <div class="was-premium-feature"><i>✓</i><div><b>Restore Anytime</b><small>Your purchase can be restored on this account.</small></div></div>
+    </div>
+    <div class="was-premium-plans" id="removePlans">
+     <button type="button" class="was-premium-plan selected" data-remove-plan="remove_4month"><span class="was-premium-radio"></span><span class="was-premium-plan-info"><b>4 Months</b><small>Remove all ads for 4 months with discount</small></span><span class="was-premium-price"><b>$9.00</b><small>4 months</small></span><em class="was-premium-tag">DISCOUNT</em></button>
+     <button type="button" class="was-premium-plan" data-remove-plan="remove_2month"><span class="was-premium-radio"></span><span class="was-premium-plan-info"><b>2 Months</b><small>Remove all ads for 2 months</small></span><span class="was-premium-price"><b>$7.88</b><small>2 months</small></span></button>
+     <button type="button" class="was-premium-plan" data-remove-plan="remove_1month"><span class="was-premium-radio"></span><span class="was-premium-plan-info"><b>1 Month</b><small>Remove all ads for 1 month</small></span><span class="was-premium-price"><b>$3.46</b><small>1 month</small></span></button>
+    </div>
+    <button class="was-premium-cta" type="button" id="wasRemoveAdsBuy">Remove Ads Now</button>
+    <button class="was-premium-secondary" type="button" onclick="wasShowPremiumScreen('pricing')">See Pricing &amp; Upgrade</button>
+    <p class="was-premium-note" id="wasRemoveAdsStatus">Payment is handled by the parent app / Google Play.</p>
+    <div class="was-premium-links"><a href="#" onclick="wasRemoveAdsRestore(event)">Restore Purchase</a><a href="#" onclick="wasPremiumLink(event,'terms')">Terms</a><a href="#" onclick="wasPremiumLink(event,'privacy')">Privacy</a></div>
+   </div>
+  </section>
+  <section id="screen-pricing" class="was-premium-screen active">
+   <div class="was-premium-inner">
+    <div class="was-premium-topbar"><span class="was-premium-badge">APK BUILD PLANS</span><button class="was-premium-close" type="button" onclick="wasClosePricing()" aria-label="Close">×</button></div>
+    <div class="was-premium-hero was-pricing-hero">
+     <div class="was-crown-icon">♛</div>
+     <h1>Pricing &amp;<br><span>Upgrade Your Builds</span></h1>
+     <p class="was-premium-sub">Free me 10 builds milenge. Premium aur Pro me zyada builds ke sath APK aur AAB dono banege.</p>
+    </div>
+    <div class="was-premium-compare-wrap"><table class="was-premium-compare"><thead><tr><th>Plan</th><th>Builds</th><th>APK</th><th>AAB</th><th>Price</th></tr></thead><tbody><tr><td>Free</td><td>10</td><td>Yes</td><td>—</td><td>$0</td></tr><tr><td>Premium</td><td>50</td><td>Yes</td><td>Yes</td><td>$6.99</td></tr><tr><td>Pro</td><td>150</td><td>Yes</td><td>Yes</td><td>$11.99</td></tr></tbody></table></div>
+    <div class="was-premium-plans" id="pricingPlans"><div class="was-premium-loading">Loading plan prices…</div></div>
+    <p class="was-premium-note" id="wasPricingRateNote">Payment is handled securely through Safepay. Final plan prices are controlled by the server catalog.</p>
+    <button class="was-premium-cta" type="button" id="pricingCta" disabled>Choose a plan above</button>
+    <button class="was-premium-secondary" type="button" onclick="wasShowPremiumScreen('remove')">Remove Ads Only</button>
+    <p class="was-premium-note">Premium aur Pro payment Safepay se process hoti hai. Access payment verify hone ke baad activate hota hai.</p>
+    <div class="was-premium-links"><a href="#" onclick="wasPremiumLink(event,'terms')">Terms</a><a href="#" onclick="wasPremiumLink(event,'privacy')">Privacy</a><a href="#" onclick="wasOpenPlanAdmin()">Admin</a></div>
+   </div>
+  </section>
  </div>
 </div>
 <div id="wasPlanAdminModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/90 p-3" onclick="if(event.target===this)wasClosePlanAdmin()">
@@ -3415,25 +3454,6 @@ body { --was-global-banner-height:54px !important; height:calc(100vh - var(--was
   </div>
   <p id="wasPlanAdminMessage" class="text-xs text-zinc-400 my-3">Secret sirf admin panel mein enter karein; code mein save na karein.</p>
   <div class="flex gap-2"><button onclick="wasLoadPlanAdmin()" class="flex-1 rounded-lg border border-zinc-600 px-3 py-2 text-xs font-bold text-white">Load current</button><button onclick="wasSavePlanAdmin()" class="flex-1 rounded-lg bg-amber-400 px-3 py-2 text-xs font-bold text-zinc-950">Save plans</button></div>
- </section>
-</div>
-
-<!-- Pricing and Remove Ads are rendered locally inside this editor. -->
-<!-- Remove Ads: editor-only plans -->
-<div id="wasRemoveAdsModal" class="was-ra-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="wasRaTitle">
- <section class="was-ra-panel">
-  <header class="was-ra-head"><div><div class="was-ra-kicker">WEB APP STUDIO</div><h2 id="wasRaTitle">Remove Ads</h2></div><button type="button" id="wasRaClose" aria-label="Close">×</button></header>
-  <div class="was-ra-hero"><div class="was-ra-symbol"><i class="fa-solid fa-shield-halved"></i></div><div><h3>Enjoy an ad-free editor</h3><p>Web App Studio mein ads ke baghair kaam karein.</p></div></div>
-  <h3 class="was-ra-label">Choose your duration</h3>
-  <div class="was-ra-plans" role="radiogroup" aria-label="Remove Ads duration">
-   <button type="button" class="was-ra-plan" data-ra-plan="1" role="radio" aria-checked="true"><span><b>1 Month</b><small>Ad-free editor</small></span><strong>$3</strong></button>
-   <button type="button" class="was-ra-plan" data-ra-plan="2" role="radio" aria-checked="false"><span><b>2 Months</b><small>Ad-free editor</small></span><strong>$6</strong></button>
-   <button type="button" class="was-ra-plan" data-ra-plan="3" role="radio" aria-checked="false"><span><b>3 Months</b><small>Ad-free editor</small></span><strong>$10</strong></button>
-  </div>
-  <button type="button" id="wasRaPay" class="was-ra-pay">Continue to Payment · $3</button>
-  <button type="button" id="wasRaRestore" class="was-ra-restore">Restore Purchase</button>
-  <p id="wasRaStatus" class="was-ra-status" role="status">Payment setup is not connected yet.</p>
-  <p class="was-ra-foot">Only Web App Studio editor ads. Generated apps are not affected.</p>
  </section>
 </div>
 
@@ -7826,135 +7846,79 @@ function wasShowUpgradeButtonInTerminal() {
     output.scrollTop = output.scrollHeight;
 }
 const WAS_DEFAULT_PLAN_CATALOG = [
-    { id: 'free', name: 'Free', builds: 10, priceUSD: 0, tagline: 'For trying Web App Studio.', accent: 'emerald' },
-    { id: 'premium', name: 'Premium', builds: 50, priceUSD: 7.11, tagline: 'For regular app development.', accent: 'violet' },
-    { id: 'pro', name: 'Pro', builds: 150, priceUSD: 12.12, tagline: 'For high-volume building.', accent: 'amber' }
+    { id: 'free', name: 'Free', builds: 10, priceUSD: 0, durationDays: 0, tagline: '10 APK builds free.', accent: 'emerald' },
+    { id: 'premium', name: 'Premium', builds: 50, priceUSD: 6.99, durationDays: 30, tagline: '50 builds, APK + AAB dono.', accent: 'violet' },
+    { id: 'pro', name: 'Pro', builds: 150, priceUSD: 11.99, durationDays: 30, tagline: '150 builds, APK + AAB dono.', accent: 'amber' }
 ];
-let wasPricingCatalogRequest = 0;
-function wasFormatPKR(amount) {
-    return 'Rs. ' + Number(amount || 0).toLocaleString('en-PK', { maximumFractionDigits: 0 });
+const WAS_REMOVE_ADS_PLANS = [
+ {id:'remove_1month',productId:'remove_ads_1month',name:'1 Month',price:'$3.46',period:'1 month',description:'Remove all ads for 1 month'},
+ {id:'remove_2month',productId:'remove_ads_2month',name:'2 Months',price:'$7.88',period:'2 months',description:'Remove all ads for 2 months'},
+ {id:'remove_4month',productId:'remove_ads_4month',name:'4 Months',price:'$9.00',oldPrice:'$13.84',period:'4 months',description:'Remove all ads for 4 months with discount',tag:'DISCOUNT'}
+];
+let wasSelectedRemovePlan='remove_4month';
+let wasSelectedPricingPlan='premium';
+let wasPricingCatalogRequest=0;
+function wasFormatPKR(amount){return 'Rs. '+Number(amount||0).toLocaleString('en-PK',{maximumFractionDigits:0});}
+function wasSetPremiumStatus(message,isError){const el=document.getElementById('wasPricingRateNote');if(el){el.textContent=message;el.style.color=isError?'#b42318':'#667085';}}
+function wasRenderPricingCards(plans,usdToPkr,rateSource){
+ const host=document.getElementById('pricingPlans');if(!host)return;host.replaceChildren();
+ plans.forEach(plan=>{
+  const card=document.createElement('button');card.type='button';card.className='was-premium-plan'+(plan.id===wasSelectedPricingPlan?' selected':'');card.setAttribute('aria-pressed',String(plan.id===wasSelectedPricingPlan));
+  const radio=document.createElement('span');radio.className='was-premium-radio';
+  const info=document.createElement('span');info.className='was-premium-plan-info';
+  const name=document.createElement('b');name.textContent=plan.name;
+  const desc=document.createElement('small');desc.textContent=plan.tagline||'';info.append(name,desc);
+  const builds=document.createElement('span');builds.className='was-premium-builds';builds.textContent=Number(plan.builds||0).toLocaleString()+' Builds';info.appendChild(builds);
+  const price=document.createElement('span');price.className='was-premium-price';const amount=document.createElement('b');amount.textContent='$'+Number(plan.priceUSD||0).toFixed(2);const period=document.createElement('small');period.textContent=plan.id==='free'?'Free':(Number(plan.durationDays||30)+' days');price.append(amount,period);
+  card.append(radio,info,price);const tagText=plan.id==='premium'?'POPULAR':plan.id==='pro'?'BEST VALUE':'';if(tagText){const tag=document.createElement('em');tag.className='was-premium-tag';tag.textContent=tagText;card.appendChild(tag);}card.addEventListener('click',()=>{wasSelectedPricingPlan=plan.id;wasRenderPricingCards(plans,usdToPkr,rateSource);});host.appendChild(card);
+ });
+ const cta=document.getElementById('pricingCta');if(cta){cta.disabled=false;cta.textContent=wasSelectedPricingPlan==='free'?'Continue Free':'Upgrade Now';cta.onclick=()=>wasBuySelectedPricingPlan();}
+ const rows=document.querySelectorAll('.was-premium-compare tbody tr');
+ const byId=Object.fromEntries(plans.map(p=>[p.id,p]));
+ [['free',0],['premium',1],['pro',2]].forEach(([id,index])=>{const plan=byId[id],row=rows[index];if(!plan||!row)return;const cells=row.querySelectorAll('td');if(cells[1])cells[1].textContent=String(plan.builds);if(cells[4])cells[4].textContent=plan.priceUSD===0?'$0':'$'+Number(plan.priceUSD).toFixed(2);});
+ const note=document.getElementById('wasPricingRateNote');if(note)note.textContent='PKR conversion: 1 USD ≈ Rs. '+Number(usdToPkr||276.558).toFixed(2)+(rateSource?' · '+rateSource:'')+'. Final amount may vary with exchange rate.';
 }
-function wasRenderPricingCards(plans, usdToPkr, rateSource) {
-    const host = document.getElementById('wasPricingCards');
-    const note = document.getElementById('wasPricingRateNote');
-    if (!host) return;
-    const styles = {
-        emerald: 'border-emerald-500/40 bg-gradient-to-b from-emerald-500/10 to-zinc-900',
-        violet: 'border-violet-400/50 bg-gradient-to-b from-violet-500/10 to-zinc-900',
-        amber: 'border-amber-400/60 bg-gradient-to-b from-amber-500/15 to-zinc-900'
-    };
-    host.replaceChildren();
-    plans.forEach((plan) => {
-        const accent = styles[plan.accent] ? plan.accent : 'violet';
-        const card = document.createElement('article');
-        card.className = 'rounded-xl border ' + styles[accent] + ' p-4 flex flex-col min-w-0';
-        const eyebrow = document.createElement('span');
-        eyebrow.className = 'text-xs font-semibold ' + (accent === 'amber' ? 'text-amber-300' : accent === 'emerald' ? 'text-emerald-300' : 'text-violet-300');
-        eyebrow.textContent = accent === 'amber' ? 'MAXIMUM BUILDS' : accent === 'emerald' ? 'STARTER' : 'MORE BUILDS';
-        const title = document.createElement('h4'); title.className = 'text-xl text-white font-bold mt-1'; title.textContent = plan.name;
-        const usd = document.createElement('div'); usd.className = 'text-2xl font-extrabold text-white mt-3'; usd.textContent = '$' + Number(plan.priceUSD).toFixed(2);
-        const pkr = document.createElement('div'); pkr.className = 'text-sm font-bold text-emerald-300 mt-1';
-        pkr.textContent = plan.priceUSD === 0 ? 'Rs. 0' : wasFormatPKR(Number(plan.priceUSD) * usdToPkr);
-        const builds = document.createElement('p'); builds.className = 'text-xs text-zinc-400 mt-2'; builds.textContent = Number(plan.builds).toLocaleString() + (plan.id === 'free' ? ' builds / month' : ' builds / ' + Number(plan.durationDays || 30) + ' days');
-        const desc = document.createElement('div'); desc.className = 'mt-4 text-xs text-zinc-300'; desc.textContent = plan.tagline || '';
-        const footer = document.createElement('span'); footer.className = 'mt-auto pt-5 text-[11px] font-semibold ' + (accent === 'amber' ? 'text-amber-300' : accent === 'emerald' ? 'text-emerald-300' : 'text-violet-300');
-        footer.textContent = plan.id === 'free' ? 'Included plan' : (Number(plan.durationDays || 30) + ' days access');
-        const action = document.createElement('button'); action.type='button'; action.className='mt-3 w-full rounded-lg px-4 py-2.5 text-sm font-bold transition-all ' + (plan.id==='free'?'border border-zinc-700 text-zinc-400':'bg-amber-400 text-zinc-950 hover:bg-amber-300');
-        action.textContent = plan.id==='free' ? 'Current free tier' : 'Buy ' + plan.name;
-        action.disabled = plan.id==='free' || plan.enabled===false;
-        if(plan.id!=='free') action.addEventListener('click',()=>wasStartPlanCheckout(plan.id,action));
-        card.append(eyebrow, title, usd, pkr, builds, desc, footer, action);
-        host.appendChild(card);
-    });
-    if (note) note.textContent = 'PKR conversion: 1 USD ≈ Rs. ' + Number(usdToPkr).toFixed(2) + (rateSource ? ' · ' + rateSource : '') + '. Final amount may vary with exchange rate.';
+async function wasPricingFetch(url,options){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{return await fetch(url,{...options,signal:controller.signal});}finally{clearTimeout(timer);}}
+async function wasLoadPricingCatalog(){
+ const request=++wasPricingCatalogRequest;let plans=WAS_DEFAULT_PLAN_CATALOG;let rate=276.558;let source='reference rate';
+ wasRenderPricingCards(plans,rate,source);
+ try{const base=String(window.WAS_AUTH_URL||'').replace(/\/+$/,'');if(base){const response=await wasPricingFetch(base+'/plans',{method:'GET',cache:'no-store'});if(!response.ok)throw new Error('Plan catalog HTTP '+response.status);const data=await response.json();const list=Array.isArray(data)?data:(data.plans||data.catalog||[]);if(Array.isArray(list)&&list.length){plans=list.map(p=>({id:String(p.id||p.code||p.name||'').toLowerCase(),name:String(p.name||p.id||'Plan'),builds:Number(p.builds??p.limit??p.monthlyLimit),priceUSD:Number(p.priceUSD??p.price_usd??p.price??0),durationDays:Number(p.durationDays??p.duration_days??(String(p.id||'').toLowerCase()==='free'?0:30)),enabled:p.enabled!==false,tagline:String(p.tagline||p.description||''),accent:String(p.accent||'violet')})).filter(p=>Number.isFinite(p.builds)&&Number.isFinite(p.priceUSD)&&p.enabled!==false);}
+ const sr=Number(data.usdToPkr??data.usd_to_pkr??data.exchangeRate);if(Number.isFinite(sr)&&sr>0){rate=sr;source='admin/server rate';}}
+ }catch(e){wasSetPremiumStatus('Server plan catalog load nahi hua. Default display prices shown. '+(e.name==='AbortError'?'Request timeout.':e.message),true);}
+ if(request!==wasPricingCatalogRequest)return;
+ if(source!=='admin/server rate'){try{const fx=await wasPricingFetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});const d=await fx.json();const v=Number(d?.rates?.PKR);if(Number.isFinite(v)&&v>0){rate=v;source='live exchange-rate feed';}}catch(e){}}
+ if(request===wasPricingCatalogRequest)wasRenderPricingCards(plans,rate,source);
 }
-// Pricing must remain usable even if the catalog or exchange feed stalls.
-async function wasPricingFetch(url, options) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    try { return await fetch(url, { ...options, signal: controller.signal }); }
-    finally { clearTimeout(timer); }
+function wasBuySelectedPricingPlan(){
+ const id=wasSelectedPricingPlan;if(id==='free'){if(!window.WAS_AUTH_TOKEN){alert('Please login first.');return;}wasSetPremiumStatus('Free plan selected. Aapka free quota account mein apply hota hai.',false);return;}
+ const btn=document.getElementById('pricingCta');wasStartPlanCheckout(id,btn);
 }
-async function wasLoadPricingCatalog() {
-    const request = ++wasPricingCatalogRequest;
-    const host = document.getElementById('wasPricingCards');
-    let plans = WAS_DEFAULT_PLAN_CATALOG;
-    let rate = 276.558;
-    let source = 'reference rate';
-    wasRenderPricingCards(plans, rate, source);
-    try {
-        const base = String(window.WAS_AUTH_URL || '').replace(/\/+$/, '');
-        if (base) {
-            const response = await wasPricingFetch(base + '/plans', { method: 'GET', cache: 'no-store' });
-            if (response.ok) {
-                const data = await response.json();
-                const list = Array.isArray(data) ? data : (data.plans || data.catalog || []);
-                if (Array.isArray(list) && list.length) {
-                    plans = list.map((p) => ({
-                        id: String(p.id || p.code || p.name || '').toLowerCase(),
-                        name: String(p.name || p.id || 'Plan'),
-                        builds: Number(p.builds ?? p.limit ?? p.monthlyLimit),
-                        priceUSD: Number(p.priceUSD ?? p.price_usd ?? p.price ?? 0),
-                        durationDays: Number(p.durationDays ?? p.duration_days ?? (String(p.id || '').toLowerCase() === 'free' ? 0 : 30)),
-                        enabled: p.enabled !== false,
-                        tagline: String(p.tagline || p.description || ''),
-                        accent: String(p.accent || (String(p.id || '').toLowerCase() === 'pro' ? 'amber' : String(p.id || '').toLowerCase() === 'free' ? 'emerald' : 'violet'))
-                    })).filter(p => Number.isFinite(p.builds) && p.builds >= 0 && Number.isFinite(p.priceUSD) && p.priceUSD >= 0);
-                }
-                const serverRate = Number(data.usdToPkr ?? data.usd_to_pkr ?? data.exchangeRate);
-                if (Number.isFinite(serverRate) && serverRate > 0) { rate = serverRate; source = 'admin/server rate'; }
-            }
-        }
-    } catch (e) { /* Keep safe display defaults if the catalog endpoint is not deployed yet. */ }
-    if (request !== wasPricingCatalogRequest) return;
-    if (source !== 'admin/server rate') {
-        try {
-            const fx = await wasPricingFetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
-            const fxData = await fx.json();
-            const liveRate = Number(fxData && fxData.rates && fxData.rates.PKR);
-            if (Number.isFinite(liveRate) && liveRate > 0) { rate = liveRate; source = 'live exchange-rate feed'; }
-        } catch (e) { /* Retain last reference rate when offline. */ }
-    }
-    if (request === wasPricingCatalogRequest) wasRenderPricingCards(plans, rate, source);
+async function wasStartPlanCheckout(planId,button){
+ const authToken=window.WAS_AUTH_TOKEN||'';
+ if(!authToken||!window.WAS_AUTH_USER){wasSetPremiumStatus('Purchase se pehle Web App Studio mein login karein.',true);return;}
+ if(!['premium','pro'].includes(String(planId).toLowerCase())){wasSetPremiumStatus('Invalid paid plan selected.',true);return;}
+ const old=button?.textContent||'Upgrade Now';if(button){button.disabled=true;button.textContent='Connecting to Safepay…';}
+ wasSetPremiumStatus('Safepay checkout create ho raha hai. Please wait…',false);
+ try{
+  const base=String(BACKEND_URL||'').replace(/\/+$/,'');
+  if(!/^https:\/\//i.test(base))throw new Error('Vercel backend URL missing or invalid.');
+  const checkoutController=new AbortController();const checkoutTimer=setTimeout(()=>checkoutController.abort(),75000);let response;try{response=await fetch(base+'/api/payments/create',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+authToken,'Accept':'application/json'},body:JSON.stringify({planId:String(planId).toLowerCase()}),cache:'no-store',signal:checkoutController.signal});}finally{clearTimeout(checkoutTimer);}
+  const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{};}catch(_){throw new Error('Vercel ne JSON response nahi diya (HTTP '+response.status+'). Deployment/API route check karein.');}
+  if(!response.ok||!data.success||!data.checkoutUrl){const detail=data.message||data.error||('HTTP '+response.status);throw new Error('Safepay start nahi hua: '+detail);}
+  let checkoutUrl;try{checkoutUrl=new URL(data.checkoutUrl);}catch(_){throw new Error('Backend ne invalid checkout URL return kiya.');}
+  if(checkoutUrl.protocol!=='https:')throw new Error('Safepay checkout URL secure HTTPS nahi hai.');
+  wasSetPremiumStatus('Safepay checkout open ho raha hai. Order: '+String(data.orderId||'').slice(-8),false);
+  // Navigate the current tab directly after the server returns the checkout URL.
+  window.location.href=checkoutUrl.href;
+ }catch(e){const reason=e.name==='AbortError'?'Vercel checkout request timeout (75 seconds). Backend logs aur Safepay keys check karein.':(e.message||'Unknown error');wasSetPremiumStatus('Payment error: '+reason+' — Vercel backend settings check karein.',true);if(button){button.disabled=false;button.textContent=old;}}
 }
-async function wasStartPlanCheckout(planId, button) {
-    const authToken = window.WAS_AUTH_TOKEN || '';
-    if (!authToken || !window.WAS_AUTH_USER) { alert('Please login before purchasing a plan.'); return; }
-    if (!['premium','pro'].includes(String(planId).toLowerCase())) { alert('Invalid paid plan selected.'); return; }
-    const old = button.textContent;
-    // Open synchronously from the tap so mobile browsers do not block Safepay.
-    let checkoutWindow = null;
-    try { checkoutWindow = window.open('about:blank', '_blank'); } catch (_) {}
-    button.disabled = true;
-    button.textContent = 'Connecting to Safepay…';
-    try {
-        const response = await fetch(BACKEND_URL.replace(/\/$/, '') + '/api/payments/create', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + authToken },
-            body: JSON.stringify({ planId: String(planId).toLowerCase() }),
-            cache: 'no-store'
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || !data.success || !data.checkoutUrl) {
-            throw new Error(data.message || data.error || 'Safepay checkout could not be created.');
-        }
-        if (checkoutWindow && !checkoutWindow.closed) {
-            checkoutWindow.location.href = data.checkoutUrl;
-        } else {
-            // Popup blocked: continue in the current tab rather than silently failing.
-            window.location.assign(data.checkoutUrl);
-            return;
-        }
-        button.textContent = 'Safepay opened · Order ' + String(data.orderId || '').slice(-6);
-        const note = document.getElementById('wasPricingRateNote');
-        if (note) note.textContent = 'Safepay checkout opened in a new tab. Payment confirmation is verified securely; return here after payment and refresh your profile.';
-    } catch (e) {
-        if (checkoutWindow && !checkoutWindow.closed) checkoutWindow.close();
-        alert(e.message || 'Payment could not be started.');
-        button.disabled = false;
-        button.textContent = old;
-    }
-}
+function wasRenderRemoveAdsPlans(){const host=document.getElementById('removePlans');if(!host)return;host.querySelectorAll('[data-remove-plan]').forEach(btn=>{const id=btn.getAttribute('data-remove-plan');btn.classList.toggle('selected',id===wasSelectedRemovePlan);btn.setAttribute('aria-pressed',String(id===wasSelectedRemovePlan));btn.onclick=()=>{wasSelectedRemovePlan=id;wasRenderRemoveAdsPlans();};});}
+function wasShowPremiumScreen(screen){const modal=document.getElementById('wasPricingModal');if(!modal)return;modal.classList.remove('hidden');document.querySelectorAll('#wasPricingModal .was-premium-screen').forEach(el=>el.classList.toggle('active',el.id===(screen==='remove'?'screen-remove':'screen-pricing')));if(screen==='pricing')wasLoadPricingCatalog();else wasRenderRemoveAdsPlans();}
+window.wasShowPremiumScreen=wasShowPremiumScreen;
+window.wasPremiumLink=function(e,type){e.preventDefault();try{const msg={action:'openLink',type,source:'premium-page'};window.dispatchEvent(new CustomEvent('was-premium-action',{detail:msg}));if(window.parent&&window.parent!==window)window.parent.postMessage(msg,'*');if(window.Android&&Android.openLink)Android.openLink(type);}catch(_){} };
+window.wasRemoveAdsRestore=function(e){e.preventDefault();const msg={action:'restore',screen:'remove',source:'premium-page'};let sent=false;try{window.dispatchEvent(new CustomEvent('was-premium-action',{detail:msg}));if(window.parent&&window.parent!==window){window.parent.postMessage(msg,'*');sent=true;}if(window.Android&&Android.restorePurchase){Android.restorePurchase();sent=true;}else if(window.AndroidApp&&AndroidApp.postMessage){AndroidApp.postMessage(JSON.stringify(msg));sent=true;}}catch(_){}const st=document.getElementById('wasRemoveAdsStatus');if(st)st.textContent=sent?'Restore request parent app / Google Play ko bhej di gayi.':'Google Play Billing bridge is not connected in this web editor.';};
+document.getElementById('wasRemoveAdsBuy')?.addEventListener('click',()=>{const plan=WAS_REMOVE_ADS_PLANS.find(p=>p.id===wasSelectedRemovePlan);const msg={action:'buy',screen:'remove',planId:plan.id,productId:plan.productId,price:plan.price,period:plan.period,source:'premium-page'};let sent=false;try{window.dispatchEvent(new CustomEvent('was-premium-action',{detail:msg}));if(window.parent&&window.parent!==window){window.parent.postMessage(msg,'*');sent=true;}if(window.Android&&Android.buy){Android.buy(plan.productId);sent=true;}else if(window.AndroidApp&&AndroidApp.postMessage){AndroidApp.postMessage(JSON.stringify(msg));sent=true;}}catch(_){}const st=document.getElementById('wasRemoveAdsStatus');if(st)st.textContent=sent?'Purchase request parent app / Google Play ko bhej di gayi.':'Google Play Billing parent-app bridge connect nahi hai; web editor se Remove Ads purchase complete nahi ho sakti.';});
+window.wasOpenPlanAdmin = window.wasOpenPlanAdmin || function(){};
 window.wasOpenPlanAdmin = function(){
     const panel=document.getElementById('wasPlanAdminModal'); if(panel){panel.classList.remove('hidden');panel.classList.add('flex');}
 };
@@ -7984,19 +7948,10 @@ window.wasSavePlanAdmin = async function(){
     catch(e){msg.textContent=e.message;}
 };
 
-window.wasOpenPricing = function () {
-    const modal = document.getElementById('wasPricingModal');
-    if (!modal) return;
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    wasLoadPricingCatalog();
-};
-window.wasClosePricing = function () {
-    const modal = document.getElementById('wasPricingModal');
-    if (!modal) return;
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-};
+window.wasOpenPricing = function () { wasShowPremiumScreen('pricing'); };
+window.wasOpenRemoveAds = function () { wasShowPremiumScreen('remove'); };
+window.wasClosePricing = function () { const modal=document.getElementById('wasPricingModal'); if(modal)modal.classList.add('hidden'); };
+window.wasCloseRemoveAds = window.wasClosePricing;
 window.wasOpenUpgradePlaceholder = function () {
     window.wasOpenPricing();
 };
@@ -9198,47 +9153,10 @@ window.addEventListener('DOMContentLoaded', function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideOldKeyEntry); else hideOldKeyEntry();
 })();
 
-/* Remove Ads UI: payment activation requires a verified billing backend. */
+/* Refresh account details when the user returns from Safepay. */
 (function(){
- let selected=1;
- const prices={1:3,2:6,3:10};
- const modal=()=>document.getElementById('wasRemoveAdsModal');
- function select(n){
-  if(!prices[n])return;
-  selected=n;
-  modal().querySelectorAll('[data-ra-plan]').forEach(b=>b.setAttribute('aria-checked',String(Number(b.dataset.raPlan)===n)));
-  document.getElementById('wasRaPay').textContent='Continue to Payment · $'+prices[n];
-  document.getElementById('wasRaStatus').textContent='Payment setup is not connected yet.';
- }
- window.wasOpenRemoveAdsLocal=function(){const m=modal();if(!m)return;select(1);m.hidden=false;document.getElementById('wasRaClose').focus();};
- window.wasCloseRemoveAdsLocal=function(){if(modal())modal().hidden=true;};
- function init(){
-  const m=modal();if(!m)return;
-  m.querySelectorAll('[data-ra-plan]').forEach(b=>b.addEventListener('click',()=>select(Number(b.dataset.raPlan))));
-  document.getElementById('wasRaClose').onclick=window.wasCloseRemoveAds;
-  m.addEventListener('click',e=>{if(e.target===m)window.wasCloseRemoveAds();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)window.wasCloseRemoveAds();});
-  document.getElementById('wasRaPay').onclick=()=>{document.getElementById('wasRaStatus').textContent='Payment is not available yet. Google Play Billing must be connected first.';};
-  document.getElementById('wasRaRestore').onclick=()=>{document.getElementById('wasRaStatus').textContent='Restore is not available until Google Play Billing is connected.';};
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-
-
-
-/* Refresh account usage when the user returns from Safepay checkout. */
-(function(){
- let lastFocus=Date.now();
- window.addEventListener('focus',function(){
-  if(Date.now()-lastFocus<1200)return;
-  lastFocus=Date.now();
-  const profileButton=document.getElementById('was-profile-open');
-  const profileDialog=document.getElementById('was-profile-dialog');
-  if(profileButton && profileDialog && profileDialog.open){
-   profileDialog.close();
-   profileButton.click();
-  }
- });
+ let wasAway=false;
+ document.addEventListener('visibilitychange',function(){if(document.hidden){wasAway=true;return;}if(!wasAway)return;wasAway=false;const profileButton=document.getElementById('was-profile-open');const profileDialog=document.getElementById('was-profile-dialog');if(profileButton&&profileDialog&&profileDialog.open){profileDialog.close();profileButton.click();}});
 })();
 
 </script>

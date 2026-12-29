@@ -2926,25 +2926,7 @@ body { --was-global-banner-height:54px !important; height:calc(100vh - var(--was
 .was-ra-pay{margin-top:16px;background:#fbbf24;color:#21190a}.was-ra-restore{margin-top:7px;background:transparent;color:#e4e4e7}
 .was-ra-status,.was-ra-foot{text-align:center;margin-top:8px}.was-ra-foot{color:#92929f;font-size:11px}
 
-/* Hosted plans: full-screen, mobile and desktop */
-.was-hosted-plans[hidden]{display:none!important}
-.was-hosted-plans{position:fixed;inset:0;z-index:2147483000;background:#17171b;color:#fff;display:flex;flex-direction:column}
-.was-hosted-header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#202028;border-bottom:1px solid #444;flex-shrink:0}
-.was-hosted-header strong{flex:1}
-.was-hosted-header button{border:1px solid #555;border-radius:9px;padding:8px 12px;color:#fff;background:#30303b;cursor:pointer}
-#wasHostedClose{font-size:24px;line-height:1}
-#wasHostedFrame{width:100%;flex:1;min-height:0;border:0;background:#17171b}
-#wasHostedHint{margin:0;padding:5px 12px;font-size:11px;color:#bbb;text-align:center}
-
-
-/* Hosted pages: no editor header or footer; close control over hosted close position. */
-.was-hosted-plans{display:block;background:#eef2f8}
-.was-hosted-plans[hidden]{display:none!important}
-#wasHostedFrame{position:absolute;inset:0;width:100%;height:100%;border:0}
-#wasHostedClose{position:absolute;z-index:3;top:clamp(12px,5.5vw,40px);right:clamp(12px,5.5vw,40px);width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#17202c;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #0002}
-#wasHostedLoading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#eef2f8;color:#24344b;font:600 16px system-ui,sans-serif}
-#wasHostedLoading[hidden]{display:none!important}
-
+/* Pricing and Remove Ads use native editor modals. */
 </style>
 
 
@@ -3436,13 +3418,7 @@ body { --was-global-banner-height:54px !important; height:calc(100vh - var(--was
  </section>
 </div>
 
-<!-- Hosted pricing / remove-ads pages -->
-<div id="wasHostedPlans" class="was-hosted-plans" hidden role="dialog" aria-modal="true" aria-label="Plans">
- <button type="button" id="wasHostedClose" aria-label="Close page">×</button>
- <div id="wasHostedLoading" role="status">Loading…</div>
- <iframe id="wasHostedFrame" title="Web App Studio plans" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-
-</div>
+<!-- Pricing and Remove Ads are rendered locally inside this editor. -->
 <!-- Remove Ads: editor-only plans -->
 <div id="wasRemoveAdsModal" class="was-ra-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="wasRaTitle">
  <section class="was-ra-panel">
@@ -9207,8 +9183,8 @@ window.addEventListener('DOMContentLoaded', function () {
   document.getElementById('wasRaPay').textContent='Continue to Payment · $'+prices[n];
   document.getElementById('wasRaStatus').textContent='Payment setup is not connected yet.';
  }
- window.wasOpenRemoveAds=function(){const m=modal();if(!m)return;select(1);m.hidden=false;document.getElementById('wasRaClose').focus();};
- window.wasCloseRemoveAds=function(){if(modal())modal().hidden=true;};
+ window.wasOpenRemoveAdsLocal=function(){const m=modal();if(!m)return;select(1);m.hidden=false;document.getElementById('wasRaClose').focus();};
+ window.wasCloseRemoveAdsLocal=function(){if(modal())modal().hidden=true;};
  function init(){
   const m=modal();if(!m)return;
   m.querySelectorAll('[data-ra-plan]').forEach(b=>b.addEventListener('click',()=>select(Number(b.dataset.raPlan))));
@@ -9222,42 +9198,28 @@ window.addEventListener('DOMContentLoaded', function () {
 })();
 
 
-/* Hosted Pricing and Remove Ads: embedded in script.js, no extra file required. */
+/* Local Pricing and Remove Ads: no external Vercel page, iframe, or URL dependency. */
 (function(){
- const urls={pricing:'https://clipix-lemon.vercel.app/#pricing',remove:'https://clipix-lemon.vercel.app/#remove'};
- const el=id=>document.getElementById(id);
- let current='', previousFocus=null, serial=0;
- function open(mode){
-  const panel=el('wasHostedPlans'), frame=el('wasHostedFrame'), loading=el('wasHostedLoading');
-  if(!panel||!frame||!loading)return;
-  if(panel.hidden)previousFocus=document.activeElement;
-  current=mode; const ticket=++serial;
-  panel.hidden=false; loading.hidden=false; frame.style.visibility='hidden';
-  frame.title=mode==='remove'?'Remove Ads':'Pricing & Plans';
-  frame.onload=function(){if(ticket!==serial||panel.hidden)return; loading.hidden=true; frame.style.visibility='visible';};
-  frame.src=urls[mode]; el('wasHostedClose').focus();
- }
- function close(){
-  const panel=el('wasHostedPlans');if(!panel||panel.hidden)return;
-  ++serial;panel.hidden=true;const frame=el('wasHostedFrame');frame.onload=null;frame.src='about:blank';
-  current='';if(previousFocus&&previousFocus.isConnected)previousFocus.focus();
- }
- window.wasOpenPricing=()=>open('pricing');
- window.wasOpenUpgradePlaceholder=()=>open('pricing');
- window.wasOpenRemoveAds=()=>open('remove');
- window.wasClosePricing=close;window.wasCloseRemoveAds=close;
- function init(){
-  const button=el('wasHostedClose');if(!button)return;
-  button.addEventListener('click',close);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current)close();});
-  window.addEventListener('message',e=>{
-   const frame=el('wasHostedFrame');
-   if(!frame||e.origin!=='https://clipix-lemon.vercel.app'||e.source!==frame.contentWindow)return;
-   const d=e.data;if(d&&d.type==='WAS_CLOSE')close();
-   if(d&&d.type==='WAS_OPEN_PRICING')open('pricing');
-  });
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  window.wasOpenPricing = function(){
+    if (typeof window.wasOpenPricingLocal === 'function') return window.wasOpenPricingLocal();
+    const modal=document.getElementById('wasPricingModal');
+    if(!modal)return;
+    modal.classList.remove('hidden'); modal.classList.add('flex');
+    if(typeof window.wasLoadPricingCatalog==='function') window.wasLoadPricingCatalog();
+  };
+  window.wasOpenUpgradePlaceholder = window.wasOpenPricing;
+  window.wasClosePricing = function(){
+    const modal=document.getElementById('wasPricingModal');
+    if(modal){modal.classList.add('hidden');modal.classList.remove('flex');}
+  };
+  window.wasOpenRemoveAds = function(){
+    if(typeof window.wasOpenRemoveAdsLocal==='function') return window.wasOpenRemoveAdsLocal();
+    const modal=document.getElementById('wasRemoveAdsModal'); if(modal) modal.hidden=false;
+  };
+  window.wasCloseRemoveAds = function(){
+    if(typeof window.wasCloseRemoveAdsLocal==='function') return window.wasCloseRemoveAdsLocal();
+    const modal=document.getElementById('wasRemoveAdsModal'); if(modal) modal.hidden=true;
+  };
 })();
 
 </script>

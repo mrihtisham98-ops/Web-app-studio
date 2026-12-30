@@ -2800,6 +2800,14 @@ body { --was-global-banner-height:54px !important; height:calc(100vh - var(--was
 }
 #was-profile-dialog progress[hidden]{display:none!important}
 #was-profile-dialog #was-plan-reset{font-size:12px!important;color:#999!important;margin:12px 0 14px!important}
+#was-profile-dialog .was-plan-days{margin:12px 0;padding:13px 14px;border-radius:13px;background:linear-gradient(120deg,#173c35,#203b50);border:1px solid #397b69;color:#d1fae5}
+#was-profile-dialog .was-plan-days strong{display:block;font-size:25px;line-height:1.2;font-weight:850;letter-spacing:-.5px}
+#was-profile-dialog .was-plan-days small{display:block;margin-top:4px;font-size:11px;color:#a7f3d0}
+.was-purchase-status{margin:10px 0 14px;padding:13px 14px;border:1px solid #c7d7f5;border-radius:15px;background:#eef5ff;color:#15345c;font-size:12px;line-height:1.5}
+.was-purchase-status b{display:block;font-size:14px;margin-bottom:3px}
+.was-premium-plan .was-purchased-tag{display:inline-block;margin-top:7px;padding:4px 8px;border-radius:20px;background:#dcfce7;color:#166534;font-size:10px;font-weight:800;letter-spacing:.5px}
+.was-premium-plan .was-purchased-tag.expired{background:#fee2e2;color:#991b1b}
+
 #was-profile-dialog #was-plan-refresh{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
  gap:8px!important;min-height:40px!important;padding:9px 14px!important;margin:0!important;
@@ -2976,9 +2984,10 @@ body { --was-global-banner-height:54px !important; height:calc(100vh - var(--was
     <span class="was-profile-check"><i class="fa-solid fa-check"></i></span>
   </div>
   <div class="was-p-usage">
-    <div class="was-profile-section-title"><span>Plan &amp; usage</span><span class="was-profile-live"><i></i> MONTHLY</span></div>
+    <div class="was-profile-section-title"><span>Plan &amp; usage</span><span class="was-profile-live" id="was-plan-live"><i></i> LOADING</span></div>
     <p id="was-plan-status" role="status">Loading…</p>
     <progress id="was-plan-progress" max="100" value="0" hidden></progress>
+    <div id="was-plan-days" class="was-plan-days" hidden></div>
     <p id="was-plan-reset"></p>
   </div>
   <div class="was-profile-actions">
@@ -3432,6 +3441,7 @@ body { --was-global-banner-height:54px !important; height:calc(100vh - var(--was
      <p class="was-premium-sub">Free me 10 builds milenge. Premium aur Pro me zyada builds ke sath APK aur AAB dono banege.</p>
     </div>
     <div class="was-premium-compare-wrap"><table class="was-premium-compare"><thead><tr><th>Plan</th><th>Builds</th><th>APK</th><th>AAB</th><th>Price</th></tr></thead><tbody><tr><td>Free</td><td>10</td><td>Yes</td><td>—</td><td>$0</td></tr><tr><td>Premium</td><td>50</td><td>Yes</td><td>Yes</td><td>$6.99</td></tr><tr><td>Pro</td><td>150</td><td>Yes</td><td>Yes</td><td>$11.99</td></tr></tbody></table></div>
+    <div id="wasPricingPurchaseStatus" class="was-purchase-status" hidden></div>
     <div class="was-premium-plans" id="pricingPlans"><div class="was-premium-loading">Loading plan prices…</div></div>
     <p class="was-premium-note" id="wasPricingRateNote">Payment is handled securely through Safepay. Final plan prices are controlled by the server catalog.</p>
     <button class="was-premium-cta" type="button" id="pricingCta" disabled>Choose a plan above</button>
@@ -3694,10 +3704,20 @@ async function loadProfilePlan(){
   const limit=p.limit??p.monthlyLimit??p.monthly_limit??d.limit;
   const remaining=p.remaining??d.remaining;
   if(!name||typeof used!=='number'||typeof limit!=='number'||limit<=0)throw Error('Plan data format not recognized');
-  status.textContent=String(name).toUpperCase()+' · '+used+' / '+limit+' builds used · '+(typeof remaining==='number'?remaining:Math.max(0,limit-used))+' remaining';
+  const purchased=String(p.purchasedPlan||p.purchased_plan||p.plan||name||'free').toLowerCase();
+  const state=String(p.status||d.status||(p.isActive===false?'expired':(purchased==='free'?'free_active':'active'))).toLowerCase();
+  const active=p.isActive!==false && state!=='expired';
+  const live=document.getElementById('was-plan-live');
+  const daysBox=document.getElementById('was-plan-days');
+  if(live)live.innerHTML='<i></i> '+(active?(purchased==='free'?'FREE ACTIVE':'MONTHLY ACTIVE'):'EXPIRED');
+  status.textContent=(active?String(name).toUpperCase():(purchased.toUpperCase()+' EXPIRED · FREE QUOTA'))+' · '+used+' / '+limit+' builds used · '+(typeof remaining==='number'?remaining:Math.max(0,limit-used))+' remaining';
   bar.max=limit;bar.value=used;bar.hidden=false;
+  const days=Number(p.daysRemaining??p.days_remaining??d.daysRemaining);
+  if(daysBox){daysBox.hidden=purchased==='free'||!Number.isFinite(days);daysBox.innerHTML=Number.isFinite(days)?'<strong>'+Math.max(0,days)+' '+(days===1?'Day':'Days')+' Remaining</strong><small>'+ (active?'Your purchased plan validity':'Your purchased plan has expired')+'</small>':'';}
+  const expires=p.expiresAt||p.expires_at||d.expiresAt;
+  const activated=p.activatedAt||p.activated_at||d.activatedAt;
   const date=p.resetAt||p.reset_at||d.resetAt||d.reset_at;
-  reset.textContent=date?'Reset: '+String(date):'APK + AAB combined · monthly UTC limit';
+  reset.textContent=(activated?'Purchased: '+new Date(activated).toLocaleDateString()+' · ':'')+(expires?'Expires: '+new Date(expires).toLocaleDateString():(date?'Reset: '+String(date):'APK + AAB combined · monthly UTC limit'));
   let upgrade=document.getElementById('wasProfileUpgradeCTA');
   if(used>=limit){
    if(!upgrade){
@@ -3880,7 +3900,7 @@ adMob: {
 }
 };
 
-let editorProjectMode = 'single'; // Existing single-file mode remains the default.
+let editorProjectMode = 'single'; // Single HTML workflow.
 let activeFile = "index.html";
 let explorerCollapsedFolders = new Set();
 let explorerTreeInitialized = false;
@@ -4115,24 +4135,18 @@ function saveToLocalStorage() {
 }
 // Detect the Studio editor shell accidentally saved as the user's app entry.
 // This is a strong signature check, not a generic size-based HTML rejection.
+// Content-based shell detection is intentionally non-blocking.
+// A legitimate app may itself be an editor/IDE or contain helper documentation.
+// Never replace a user's index.html automatically; preserve their source for
+// preview, APK packaging and ZIP download. HTML validity is checked separately.
 function isStudioShellStoredAsApp(value) {
-    if (typeof value !== 'string' || value.length < 80000) return false;
-    const hasEditorShell = /id=["']codeEditor["']/i.test(value)
-        && /id=["']fileTreeContainer["']/i.test(value)
-        && /let\s+virtualFileSystem\s*=/.test(value)
-        && /Web App Studio/i.test(value);
-    return hasEditorShell;
+    return false;
 }
 
-// Guard against the Android API documentation prompt being mistaken for an
-// app page. This text belongs only in the AI request context, never in preview.
+// Helper documentation may be intentionally included in an app. Do not reset
+// or block the user's project based on matching text fragments.
 function isAndroidHelperGuidanceStoredAsApp(value) {
-    if (typeof value !== 'string' || !value) return false;
-    const hasGuidanceSignature = /The APK builder replaces\/inlines this helper/i.test(value)
-        && /AVAILABLE GLOBAL APIS:/i.test(value)
-        && /AndroidScreen\.isAndroid\(\)\s*->\s*boolean/i.test(value);
-    const hasRealDocument = /<!doctype\s+html|<html[\s>]|<body[\s>]/i.test(value);
-    return hasGuidanceSignature && !hasRealDocument;
+    return false;
 }
 
 function makeCleanSingleHtmlRecoveryProject() {
@@ -4176,25 +4190,7 @@ function loadFromLocalStorage() {
                 const savedEntry = (typeof parsed['index.html'] === 'string')
                     ? parsed['index.html']
                     : (parsed.html && typeof parsed.html['index.html'] === 'string' ? parsed.html['index.html'] : '');
-                if (isStudioShellStoredAsApp(savedEntry) || isAndroidHelperGuidanceStoredAsApp(savedEntry)) {
-                    // Preserve the bad snapshot for recovery; never render editor source or AI helper docs as the user's app.
-                    const recoveryKey = isAndroidHelperGuidanceStoredAsApp(savedEntry)
-                        ? 'was_recovery_backup_android_helper_docs'
-                        : 'was_recovery_backup_studio_shell';
-                    try { localStorage.setItem(recoveryKey, vfs); } catch (e) {}
-                    virtualFileSystem = makeCleanSingleHtmlRecoveryProject();
-                    editorProjectMode = 'single';
-                    activeFile = 'index.html';
-                    try {
-                        localStorage.setItem('was_project_mode', 'single');
-                        localStorage.setItem('was_singlehtml_project', JSON.stringify(virtualFileSystem));
-                        localStorage.setItem('was_vfs', JSON.stringify(virtualFileSystem));
-                        localStorage.setItem('was_activeFile', 'index.html');
-                    } catch (e) {}
-                    console.warn('[Web App Studio] Recovered an invalid app entry into a clean Single HTML starter. Original snapshot preserved in local recovery backup.');
-                } else {
-                    virtualFileSystem = parsed;
-                }
+                nextProject = parsed;
             }
         }
         if (meta) {
@@ -4622,13 +4618,7 @@ function switchEditorProjectMode(mode) {
             const parsed = JSON.parse(saved);
             if (_isValidVirtualFileSystem(parsed)) {
                 const savedEntry = typeof parsed['index.html'] === 'string' ? parsed['index.html'] : '';
-                if (isStudioShellStoredAsApp(savedEntry)) {
-                    try { localStorage.setItem('was_recovery_backup_studio_shell', saved); } catch (e) {}
-                    nextProject = mode === 'multi' ? createMultiFileStarterProject() : makeCleanSingleHtmlRecoveryProject();
-                    console.warn('[Web App Studio] Ignored a saved editor-shell snapshot while switching project mode.');
-                } else {
-                    nextProject = parsed;
-                }
+                nextProject = parsed;
             }
         }
     } catch (e) {}
@@ -4745,23 +4735,7 @@ if (liveEditor && !['app.config.json', 'admob.config.json'].includes(livePath)) 
 }
 const allFiles = flattenVirtualFiles(virtualFileSystem);
 logTerminalMessage(`🔄 Preview synced from editor buffer: ${livePath} (${(liveEditor?.value || '').length} characters).`);
-if (isStudioShellStoredAsApp(allFiles['index.html']) || isAndroidHelperGuidanceStoredAsApp(allFiles['index.html'])) {
-    const wasGuidance = isAndroidHelperGuidanceStoredAsApp(allFiles['index.html']);
-    try {
-        localStorage.setItem(wasGuidance ? 'was_recovery_backup_android_helper_docs' : 'was_recovery_backup_studio_shell', JSON.stringify(virtualFileSystem));
-    } catch (e) {}
-    virtualFileSystem = makeCleanSingleHtmlRecoveryProject();
-    editorProjectMode = 'single';
-    activeFile = 'index.html';
-    saveToLocalStorage();
-    if (liveEditor) liveEditor.value = virtualFileSystem['index.html'];
-    if (typeof renderFileTree === 'function') renderFileTree();
-    logTerminalMessage(wasGuidance
-        ? '⚠️ Android helper documentation was detected in index.html. It has been backed up and replaced with a clean app starter; the helper documentation will no longer appear in preview.'
-        : '❌ Web App Studio editor source was detected in index.html. It has been backed up and replaced with a clean app starter.');
-    alert('Invalid editor/helper documentation was found in index.html. A backup was saved on this device and a clean app starter has been restored. Paste your app HTML into index.html to continue.');
-    return;
-}
+
 if (iframe) {
 let isReactProject = editorProjectMode !== 'single' && Object.keys(allFiles).some(f => f.endsWith('.jsx') || f.endsWith('.tsx') || f.includes('src/App'));
 let baseHtml = allFiles['index.html'] || allFiles['Crikzone/index.html'] || `
@@ -6569,10 +6543,6 @@ function syncAndValidateAPKEntryHTML() {
 
     let entryHTML = getFileContent('index.html');
 
-    if (isStudioShellStoredAsApp(entryHTML)) {
-        try { localStorage.setItem('was_recovery_backup_studio_shell', JSON.stringify(virtualFileSystem)); } catch (e) {}
-        throw new Error('Your index.html contains the Web App Studio editor source instead of your app code. The editor-shell snapshot has been backed up. Paste your actual app HTML into index.html and build again.');
-    }
 
     if (!entryHTML || !entryHTML.trim()) {
         const firstHTML = findFirstHTMLFile(virtualFileSystem, '');
@@ -7858,6 +7828,7 @@ const WAS_REMOVE_ADS_PLANS = [
 let wasSelectedRemovePlan='remove_4month';
 let wasSelectedPricingPlan='premium';
 let wasPricingCatalogRequest=0;
+let wasCurrentPurchase=null;
 function wasFormatPKR(amount){return 'Rs. '+Number(amount||0).toLocaleString('en-PK',{maximumFractionDigits:0});}
 function wasSetPremiumStatus(message,isError){const el=document.getElementById('wasPricingRateNote');if(el){el.textContent=message;el.style.color=isError?'#b42318':'#667085';}}
 function wasRenderPricingCards(plans,usdToPkr,rateSource){
@@ -7869,6 +7840,7 @@ function wasRenderPricingCards(plans,usdToPkr,rateSource){
   const name=document.createElement('b');name.textContent=plan.name;
   const desc=document.createElement('small');desc.textContent=plan.tagline||'';info.append(name,desc);
   const builds=document.createElement('span');builds.className='was-premium-builds';builds.textContent=Number(plan.builds||0).toLocaleString()+' Builds';info.appendChild(builds);
+  if(wasCurrentPurchase && wasCurrentPurchase.purchasedPlan===plan.id){const tag=document.createElement('span');tag.className='was-purchased-tag'+(wasCurrentPurchase.isActive?'':' expired');tag.textContent=wasCurrentPurchase.isActive?'PURCHASED · ACTIVE':'PURCHASED · EXPIRED';info.appendChild(tag);}
   const price=document.createElement('span');price.className='was-premium-price';const amount=document.createElement('b');amount.textContent='$'+Number(plan.priceUSD||0).toFixed(2);const period=document.createElement('small');period.textContent=plan.id==='free'?'Free':(Number(plan.durationDays||30)+' days');price.append(amount,period);
   card.append(radio,info,price);const tagText=plan.id==='premium'?'POPULAR':plan.id==='pro'?'BEST VALUE':'';if(tagText){const tag=document.createElement('em');tag.className='was-premium-tag';tag.textContent=tagText;card.appendChild(tag);}card.addEventListener('click',()=>{wasSelectedPricingPlan=plan.id;wasRenderPricingCards(plans,usdToPkr,rateSource);});host.appendChild(card);
  });
@@ -7886,6 +7858,8 @@ async function wasLoadPricingCatalog(){
  const sr=Number(data.usdToPkr??data.usd_to_pkr??data.exchangeRate);if(Number.isFinite(sr)&&sr>0){rate=sr;source='admin/server rate';}}
  }catch(e){wasSetPremiumStatus('Server plan catalog load nahi hua. Default display prices shown. '+(e.name==='AbortError'?'Request timeout.':e.message),true);}
  if(request!==wasPricingCatalogRequest)return;
+ wasCurrentPurchase=null;
+ try{const auth=window.WAS_AUTH_TOKEN||'';if(auth&&window.WAS_AUTH_URL){const pr=await wasPricingFetch(String(window.WAS_AUTH_URL).replace(/\/+$/,'')+'/plan',{headers:{Authorization:'Bearer '+auth},cache:'no-store'});if(pr.ok){const pd=await pr.json();const pp=pd.plan&&typeof pd.plan==='object'?pd.plan:pd;const purchased=String(pp.purchasedPlan||pp.purchased_plan||pp.plan||'free').toLowerCase();const planMeta=plans.find(x=>x.id===purchased)||{};wasCurrentPurchase={purchasedPlan:purchased,planName:planMeta.name||purchased,durationDays:Number(pp.durationDays??pp.duration_days??planMeta.durationDays??30),daysRemaining:Number(pp.daysRemaining??pp.days_remaining??0),isActive:pp.isActive!==false&&String(pp.status||'').toLowerCase()!=='expired',expiresAt:pp.expiresAt||pp.expires_at||null};}}}catch(e){}
  if(source!=='admin/server rate'){try{const fx=await wasPricingFetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'});const d=await fx.json();const v=Number(d?.rates?.PKR);if(Number.isFinite(v)&&v>0){rate=v;source='live exchange-rate feed';}}catch(e){}}
  if(request===wasPricingCatalogRequest)wasRenderPricingCards(plans,rate,source);
 }
